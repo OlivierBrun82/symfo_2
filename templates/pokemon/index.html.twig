@@ -1,0 +1,18 @@
+<h1>La liste des Pokémons</h1>
+<a href="{{ path('pokemon_new') }}">New</a>
+<main>
+{% for pokemon in pokemons %}
+    <article>
+        <h2>NOM: {{pokemon.name}}</h2>
+        <span>TYPE: {{pokemon.type}}</span>
+        <br>
+        <span>LVL: {{pokemon.lvl}}</span>
+        <p>DESC: {{pokemon.description}}</p>
+<a href="{{ path('pokemon_show' , {id : pokemon.id}) }}" methode="GET">Voir {{pokemon.name}}</a>
+<form action="{{ path('pokemon_delete' , {id : pokemon.id}) }}" method="POST">
+    <input type="hidden" name="_token" value="{{csrf_token('delete' ~ pokemon.id)}}">
+    <input class="InputSubmit" type="submit" value="supprimer {{pokemon.name}}">
+</form>
+    </article>
+{% endfor %}
+</main>
