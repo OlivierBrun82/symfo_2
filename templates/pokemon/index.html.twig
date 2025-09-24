@@ -13,6 +13,7 @@
     <input type="hidden" name="_token" value="{{csrf_token('delete' ~ pokemon.id)}}">
     <input class="InputSubmit" type="submit" value="supprimer {{pokemon.name}}">
 </form>
+<a href="{{ path('pokemon_edit' , {id : pokemon.id}) }}" methode="GET">Edit {{pokemon.name}}</a>
     </article>
 {% endfor %}
 </main>
